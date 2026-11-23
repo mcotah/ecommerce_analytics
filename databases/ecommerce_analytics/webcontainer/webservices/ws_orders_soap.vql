@@ -1,0 +1,5 @@
+﻿# REQUIRES-PROPERTIES-FILE - # Do not remove this comment!
+UNDEPLOY IF EXISTS WEBSERVICE ws_orders_soap;
+
+DEPLOY WEBSERVICE ws_orders_soap LOGIN = '${databases.ecommerce_analytics.webcontainer.webservices.ws_orders_soap.LOGIN}' PASSWORD = '${databases.ecommerce_analytics.webcontainer.webservices.ws_orders_soap.PASSWORD}' ${databases.ecommerce_analytics.webcontainer.webservices.ws_orders_soap.PASSWORD.ENCRYPTED};
+

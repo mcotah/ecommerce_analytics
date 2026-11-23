@@ -1,0 +1,118 @@
+﻿CREATE OR REPLACE SOAP WEBSERVICE ws_orders_soap
+    CONNECTION (
+        CHUNKSIZE = 1000
+        CHUNKTIMEOUT = 1000
+        QUERYTIMEOUT = 900000
+        POOLENABLED = true
+        POOLINITSIZE = 0
+        POOLMAXACTIVE = 30
+    )
+    I18N  = au_cst
+    DATETYPEMAPPING DATE
+    NOWRAPARRAYS
+    RAISEFAULTONIDU
+    DONOTAPPLYOUTPUTXSLTTOERRORS
+    OUTPUT 
+        ( STYLE DOCUMENT )
+    OPERATION 'getIV_ORDER_FACTByORDER_DATEAndCOUNTRYAndCITYAndCUSTOMER_SEGMENTAndCATEGORYAndBRANDAndORDER_COUNTAnd' (
+        TYPE SELECT
+        SCHEMA VIEW iv_order_fact
+        VQL = 'SELECT order_date, country, city, customer_segment, category, brand, order_count, total_sales FROM iv_order_fact ^ExecuteIfIsNotNull("WHERE ",@WHEREEXPRESSION,"") CONTEXT (''i18n'' = ''au_cst''^ExecuteIfIsNotNull(", ",@VERBOSEERRORS,"")^ExecuteIfIsNotNull(", ",@CONTEXTEXPRESSION,""))'
+        INPUTS 'GetIV_ORDER_FACTByORDER_DATEAndCOUNTRYAndCITYAndCUSTOMER_SEGMENTAndCATEGORYAndBRANDAndORDER_COUNTAnd' (
+            'ORDER_DATE' order_date:'localdate' '=' 
+            'COUNTRY' country:'text' '=' 
+            'CITY' city:'text' '=' 
+            'CUSTOMER_SEGMENT' customer_segment:'text' '=' 
+            'CATEGORY' category:'text' '=' 
+            'BRAND' brand:'text' '=' 
+            'ORDER_COUNT' order_count:'long' '=' 
+            'TOTAL_SALES' total_sales:'decimal' '=' 
+        )
+        OUTPUT 
+            'IV_ORDER_FACTReturn': Array of ( 'IV_ORDER_FACTReturnRow': Register of (
+                order_date : 'localdate',
+                country : 'text',
+                city : 'text',
+                customer_segment : 'text',
+                category : 'text',
+                brand : 'text',
+                order_count : 'long',
+                total_sales : 'decimal'
+            ) (
+                    '/brand'='BRAND',
+                    '/category'='CATEGORY',
+                    '/city'='CITY',
+                    '/country'='COUNTRY',
+                    '/customer_segment'='CUSTOMER_SEGMENT',
+                    '/order_count'='ORDER_COUNT',
+                    '/order_date'='ORDER_DATE',
+                    '/total_sales'='TOTAL_SALES'))
+    )    OPERATION 'getIV_ORDER_DIMByORDER_DATEAndORDER_IDAndCUSTOMER_IDAndCUSTOMER_NAMEAndEMAILAndCITYAndCOUNTRYAndCUST' (
+        TYPE SELECT
+        SCHEMA VIEW iv_order_dim
+        VQL = 'SELECT order_date, order_id, customer_id, customer_name, email, city, country, customer_segment, product_id, product_name, category, brand, quantity, amount, currency, base_currency, last_updated, rate, amount_base_currency FROM iv_order_dim ^ExecuteIfIsNotNull("WHERE ",@WHEREEXPRESSION,"") CONTEXT (''i18n'' = ''au_cst''^ExecuteIfIsNotNull(", ",@VERBOSEERRORS,"")^ExecuteIfIsNotNull(", ",@CONTEXTEXPRESSION,""))'
+        INPUTS 'GetIV_ORDER_DIMByORDER_DATEAndORDER_IDAndCUSTOMER_IDAndCUSTOMER_NAMEAndEMAILAndCITYAndCOUNTRYAndCUST' (
+            'ORDER_DATE' order_date:'localdate' '=' 
+            'ORDER_ID' order_id:'int' '=' 
+            'CUSTOMER_ID' customer_id:'int' '=' 
+            'CUSTOMER_NAME' customer_name:'text' '=' 
+            'EMAIL' email:'text' '=' 
+            'CITY' city:'text' '=' 
+            'COUNTRY' country:'text' '=' 
+            'CUSTOMER_SEGMENT' customer_segment:'text' '=' 
+            'PRODUCT_ID' product_id:'int' '=' 
+            'PRODUCT_NAME' product_name:'text' '=' 
+            'CATEGORY' category:'text' '=' 
+            'BRAND' brand:'text' '=' 
+            'QUANTITY' quantity:'int' '=' 
+            'AMOUNT' amount:'decimal' '=' 
+            'CURRENCY' currency:'text' '=' 
+            'BASE_CURRENCY' base_currency:'text' '=' 
+            'LAST_UPDATED' last_updated:'text' '=' 
+            'RATE' rate:'double' '=' 
+            'AMOUNT_BASE_CURRENCY' amount_base_currency:'decimal' '=' 
+        )
+        OUTPUT 
+            'IV_ORDER_DIMReturn': Array of ( 'IV_ORDER_DIMReturnRow': Register of (
+                order_date : 'localdate',
+                order_id : 'int',
+                customer_id : 'int',
+                customer_name : 'text',
+                email : 'text',
+                city : 'text',
+                country : 'text',
+                customer_segment : 'text',
+                product_id : 'int',
+                product_name : 'text',
+                category : 'text',
+                brand : 'text',
+                quantity : 'int',
+                amount : 'decimal',
+                currency : 'text',
+                base_currency : 'text',
+                last_updated : 'text',
+                rate : 'double',
+                amount_base_currency : 'decimal'
+            ) (
+                    '/amount'='AMOUNT',
+                    '/amount_base_currency'='AMOUNT_BASE_CURRENCY',
+                    '/base_currency'='BASE_CURRENCY',
+                    '/brand'='BRAND',
+                    '/category'='CATEGORY',
+                    '/city'='CITY',
+                    '/country'='COUNTRY',
+                    '/currency'='CURRENCY',
+                    '/customer_id'='CUSTOMER_ID',
+                    '/customer_name'='CUSTOMER_NAME',
+                    '/customer_segment'='CUSTOMER_SEGMENT',
+                    '/email'='EMAIL',
+                    '/last_updated'='LAST_UPDATED',
+                    '/order_date'='ORDER_DATE',
+                    '/order_id'='ORDER_ID',
+                    '/product_id'='PRODUCT_ID',
+                    '/product_name'='PRODUCT_NAME',
+                    '/quantity'='QUANTITY',
+                    '/rate'='RATE'))
+    )
+    FOLDER = '/03-web_service';
+
