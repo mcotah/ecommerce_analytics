@@ -4,4 +4,3 @@
 */databases/ecommerce_analytics/folder.01-connectivity/folder.01-data_sources/01-data_sources.vql
 */databases/ecommerce_analytics/folder.01-connectivity/folder.01-data_sources/datasources/json/ds_exchange_rates.vql
 1/databases/ecommerce_analytics/folder.01-connectivity/folder.02-base_views/views/bv_exchange_rates.vql
-*/databases/ecommerce_analytics/folder.01-connectivity/folder.02-base_views/views/bv_exchange_rates.vql

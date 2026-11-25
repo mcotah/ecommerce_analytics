@@ -3,7 +3,3 @@
 ALTER VIEW bv_exchange_rates_flat
  LAYOUT (bv_exchange_rates = [20, 20, 200, 200]);
 
-ALTER VIEW bv_exchange_rates_flat
- CACHE PARTIAL
-    BATCHSIZEINCACHE DEFAULT TIMETOLIVEINCACHE NOEXPIRE;
-
