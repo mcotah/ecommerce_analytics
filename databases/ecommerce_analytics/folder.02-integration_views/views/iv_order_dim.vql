@@ -5,7 +5,7 @@
     order_id (description = 'Date and time when the customer submitted and placed the order.'),
     customer_id (description = 'Unique identifier linking the order to a specific customer profile in the customer table.'),
     customer_name (description = 'Full name of the customer who placed the order.') TAGS (customer_data, pii, pii_name),
-    email (description = 'Primary email address associated with the customer account, used for order confirmations and notifications.') TAGS (customer_data, pii, pii_email),
+    email (description = 'Primary email address associated with the customer account, used for order confirmations and notifications.') TAGS (customer_data, pii_email),
     city (description = 'City of the customer''s billing or shipping address.'),
     country (description = 'Country of the customer''s billing or shipping address (typically represented as a country name or ISO code).'),
     customer_segment (description = 'Behavioral or value-based classification tier assigned to the customer (e.g., VIP, Returning, New, At-Risk).'),
