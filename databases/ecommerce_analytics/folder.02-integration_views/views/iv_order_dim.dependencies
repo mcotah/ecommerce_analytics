@@ -1,5 +1,6 @@
 ﻿1/databases/ecommerce_analytics/folder.02-integration_views/02-integration_views.vql
 1/tags/pii.vql
+1/tags/country.vql
 1/tags/pii_email.vql
 1/tags/pii_name.vql
 1/tags/customer_data.vql
