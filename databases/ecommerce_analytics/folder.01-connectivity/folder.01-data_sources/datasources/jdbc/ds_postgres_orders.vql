@@ -23,7 +23,7 @@ CREATE OR REPLACE DATASOURCE JDBC ds_postgres_orders
     MINEVICTABLETIME = 1800000
     POOLPREPAREDSTATEMENTS = false
     MAXOPENPREPAREDSTATEMENTS = -1
-    PROPERTIES ('escapeSyntaxCallMode'='callIfNoReturn')
+    PROPERTIES ('sslfactory'='org.postgresql.ssl.DefaultJavaSSLFactory', 'escapeSyntaxCallMode'='callIfNoReturn', 'sslmode'='verify-full', 'ssl'='true')
     KERBEROSPROPERTIES ('jaasLogin'='false', 'user'='<user>')
     DATA_LOAD_CONFIGURATION (
         USE_FOR_QUERY_OPTIMIZATION = DATA_MOVEMENT
